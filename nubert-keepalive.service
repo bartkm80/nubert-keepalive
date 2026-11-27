@@ -1,0 +1,16 @@
+[Unit]
+Description=Nubert USB keepalive during an unlocked graphical session
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/bin/nubert-keepalive.py --target alsa_output.usb-A-125_Pro_A-125_Pro_A-125_Pro-00.analog-stereo --watch-session
+Restart=on-failure
+RestartSec=10s
+RestartPreventExitStatus=78
+SuccessExitStatus=130
+TimeoutStopSec=5s
+KillMode=control-group
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+# build artifacts
+*.zip
+*.zip.sha256
+# machine-specific dumps (host/user names, device serials)
+pw-dump.json
+cards-now.txt
+sinks-now.txt
+# generated test audio
+*.wav
